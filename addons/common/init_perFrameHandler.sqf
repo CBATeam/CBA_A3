@@ -8,7 +8,7 @@ GVAR(perFrameHandlersToRemove) = [];
 // zero delay handlers are kept apart, they have no ETA to check or advance
 GVAR(eachFrameHandlerArray) = [];
 GVAR(eachFrameHandlersToRemove) = [];
-GVAR(lastTickTime) = diag_tickTime;
+GVAR(lastTickTime) = diag_tickTime;         // Only used for load-from-save fix now
 
 GVAR(waitAndExecArray) = [];
 GVAR(waitAndExecArrayIsSorted) = false;
@@ -21,6 +21,8 @@ GVAR(waitUntilAndExecArray) = [];
 [QFUNC(onFrame), {
     SCRIPT(onFrame);
     private _tickTime = diag_tickTime;
+    GVAR(lastTickTime) = _tickTime;
+
     call FUNC(missionTimePFH);
 
     // frame number does not match expected; can happen between pre and postInit, save-game load and on closing map
@@ -108,22 +110,19 @@ addMissionEventHandler ["Loaded", {
 }];
 
 CBA_missionTime = 0;
-GVAR(lastTime) = time;
+GVAR(timeFraction) = 0;
+GVAR(timeSeconds) = 0;
 
 // increase CBA_missionTime variable every frame
 if (isMultiplayer) then {
-    // multiplayer - no accTime in MP
+    // multiplayer - no accTime or pause in MP
     if (isServer) then {
         // multiplayer server
         [QFUNC(missionTimePFH), {
             SCRIPT(missionTimePFH_server);
-            if (time != GVAR(lastTime)) then {
-                //IGNORE_PRIVATE_WARNING ["_tickTime"];
-                CBA_missionTime = CBA_missionTime + (_tickTime - GVAR(lastTickTime));
-                GVAR(lastTime) = time; // used to detect paused game
-            };
-
-            GVAR(lastTickTime) = _tickTime;
+            GVAR(timeFraction) = GVAR(timeFraction) % 1 + diag_deltaTime;
+            CBA_missionTime = GVAR(timeSeconds) + GVAR(timeFraction);
+            GVAR(timeSeconds) = GVAR(timeSeconds) + floor GVAR(timeFraction);
         }] call CBA_fnc_compileFinal;
 
         addMissionEventHandler ["PlayerConnected", {
@@ -137,19 +136,15 @@ if (isMultiplayer) then {
             isNil {
                 private _fnc_init = {
                     CBA_missionTime = _this select 1;
-
-                    GVAR(lastTickTime) = diag_tickTime; // prevent time skip on clients
+                    GVAR(timeFraction) = CBA_missionTime % 1;
+                    GVAR(timeSeconds) = floor CBA_missionTime;
 
                     [QFUNC(missionTimePFH), {
                         SCRIPT(missionTimePFH_client);
-                        if (time != GVAR(lastTime)) then {
-                            CBA_missionTime = CBA_missionTime + (_tickTime - GVAR(lastTickTime));
-                            GVAR(lastTime) = time; // used to detect paused game
-                        };
-
-                        GVAR(lastTickTime) = _tickTime;
+                        GVAR(timeFraction) = GVAR(timeFraction) % 1 + diag_deltaTime;
+                        CBA_missionTime = GVAR(timeSeconds) + GVAR(timeFraction);
+                        GVAR(timeSeconds) = GVAR(timeSeconds) + floor GVAR(timeFraction);
                     }] call CBA_fnc_compileFinal;
-
                 };
 
                 "CBA_missionTime" addPublicVariableEventHandler _fnc_init;
@@ -165,11 +160,9 @@ if (isMultiplayer) then {
     // single player
     [QFUNC(missionTimePFH), {
         SCRIPT(missionTimePFH_sp);
-        if (time != GVAR(lastTime)) then {
-            CBA_missionTime = CBA_missionTime + (_tickTime - GVAR(lastTickTime)) * accTime;
-            GVAR(lastTime) = time; // used to detect paused game
-        };
-
-        GVAR(lastTickTime) = _tickTime;
+        if (isGamePaused) exitWith {};
+        GVAR(timeFraction) = GVAR(timeFraction) % 1 + diag_deltaTime * accTime;
+        CBA_missionTime = GVAR(timeSeconds) + GVAR(timeFraction);
+        GVAR(timeSeconds) = GVAR(timeSeconds) + floor GVAR(timeFraction);
     }] call CBA_fnc_compileFinal;
 };
