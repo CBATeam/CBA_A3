@@ -26,7 +26,7 @@ class CfgVehicles {
         vehicleClass = "Autonomous";
         isUav = 1;
         destrType = "DestructDefault";
-        memoryPointTaskMarker = "TaskMarker_1_pos";
+        memoryPointTaskMarker = "";
         getInRadius = 0;
         cost = 0;
         class HitPoints {};
