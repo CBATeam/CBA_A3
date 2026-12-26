@@ -5,7 +5,7 @@
 #define DEBUG_MODE_FULL
 #include "script_component.hpp"
 
-#define TESTS ["assertions", "parameters"]
+#define TESTS ["assertions", "parameters.inc"]
 
 SCRIPT(test-diagnostic);
 
