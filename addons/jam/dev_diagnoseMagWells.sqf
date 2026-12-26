@@ -18,7 +18,6 @@ private _weapons = "getNumber (_x >> 'scope') == 2" configClasses (configFile >>
         // diag_log text format ["%1 -> %2", _weapon, _muzzle];
         if ((_muzzle != "this") && {_muzzle != _weapon}) then {_muzzleConfig = _weaponConfig >> _muzzle };
         private _directMags = (getArray (_muzzleConfig >> "magazines")) apply {configName (configFile >> "CfgMagazines" >> _x)};
-        private _allMags = compatibleMagazines [_weapon, _muzzle];
         private _cbaWellMags = [];
         {
             if ((_x select [0,3]) != "CBA") then { continue };

@@ -18,6 +18,11 @@ options.ignore_unused = true
 enabled = true
 options.check_orphan_code = false
 
+[sqf.invalid_args]
+options.check_function_calls = ["cba"]
+#false warnings for bis_fnc_getVirtualItemCargo
+options.header_regex = "cba"
+
 [sqf.unused]
 #enabled = true #many false positives without DEBUG_MODE_FULL
 options.check_params = false

@@ -31,9 +31,6 @@ if (isNull _display) exitWith {};
 private _ctrlReticle = _display displayCtrl IDC_RETICLE;
 private _ctrlBody = _display displayCtrl IDC_BODY;
 private _ctrlBodyNight = _display displayCtrl IDC_BODY_NIGHT;
-private _ctrlBlackScope = _display displayCtrl IDC_BLACK_SCOPE;
-private _ctrlBlackLeft = _display displayCtrl IDC_BLACK_LEFT;
-private _ctrlBlackRight = _display displayCtrl IDC_BLACK_RIGHT;
 private _ctrlReticleSafezone = _display displayCtrl IDC_RETICLE_SAFEZONE;
 
 // Reduce the reticle movement as the player drops into lower, supported stances.
@@ -52,9 +49,6 @@ private _recoilScope = _recoilCoef * linearConversion [0, 1, random 1, SCOPE_REC
 
 private _reticleShiftX = _recoilCoef * linearConversion [0, 1, random 1, RETICLE_SHIFT_X_MIN, RETICLE_SHIFT_X_MAX, false];
 private _reticleShiftY = _recoilCoef * linearConversion [0, 1, random 1, RETICLE_SHIFT_Y_MIN, RETICLE_SHIFT_Y_MAX, false];
-
-private _scopeShiftX = _recoilCoef * linearConversion [0, 1, random 1, SCOPE_SHIFT_X_MIN, SCOPE_SHIFT_X_MAX, false];
-private _scopeShiftY = _recoilCoef * linearConversion [0, 1, random 1, SCOPE_SHIFT_Y_MIN, SCOPE_SHIFT_Y_MAX, false];
 
 // Read default sizes from display.
 private _sizeBody = GVAR(OpticBodyTextureSize);
