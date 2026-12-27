@@ -8,8 +8,8 @@ ADDON = false;
 GVAR(targets) = createHashMap;
 // Target -> source ID -> number, code, transition (array) or not yet compiled config entry (string)
 GVAR(sources) = createHashMap;
-// Sources that already logged a bad value
-GVAR(badSources) = createHashMap;
+// Unknown targets (string) and sources with a bad value ([target, source]) that were already logged
+GVAR(loggedErrors) = createHashMap;
 
 {
     [_x >> "CBA_Modifiers"] call FUNC(loadConfig);

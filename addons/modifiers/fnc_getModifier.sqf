@@ -35,7 +35,11 @@ _target = toLowerANSI _target;
 private _definition = GVAR(targets) get _target;
 
 if (isNil "_definition") exitWith {
-    ERROR_1("getModifier - Unknown target [%1]",_target);
+    if !(_target in GVAR(loggedErrors)) then {
+        GVAR(loggedErrors) set [_target, true];
+        ERROR_1("getModifier - Unknown target [%1]",_target);
+    };
+
     nil
 };
 

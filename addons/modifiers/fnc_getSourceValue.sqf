@@ -32,16 +32,23 @@ if (_value isEqualType []) exitWith {
 
 // Config entry, functions weren't available when the config was loaded
 if (_value isEqualType "") then {
-    _value = [_value] call FUNC(getCode);
-    (GVAR(sources) get _target) set [_source, _value];
+    private _code = [_value] call FUNC(getCode);
+    private _sources = GVAR(sources) get _target;
+
+    // Might have been removed or replaced by another source that was evaluated before
+    if ((_sources getOrDefault [_source, 0]) isEqualTo _value) then {
+        _sources set [_source, _code];
+    };
+
+    _value = _code;
 };
 
 private _result = _unit call _value;
 
 if (!isNil "_result" && {_result isEqualType 0} && {finite _result}) exitWith {_result};
 
-if !([_target, _source] in GVAR(badSources)) then {
-    GVAR(badSources) set [[_target, _source], true];
+if !([_target, _source] in GVAR(loggedErrors)) then {
+    GVAR(loggedErrors) set [[_target, _source], true];
     ERROR_2("Source didn't return a number and is ignored [target: %1, source: %2]",_target,_source);
 };
 

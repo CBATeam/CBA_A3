@@ -13,7 +13,7 @@ Parameters:
     _target   - Target name <STRING>
     _source   - Unique source ID <STRING>
     _value    - Number or code that returns a number, the unit is passed as _this <NUMBER, CODE>
-    _duration - Time in seconds until the value is reached. Only for numbers. (optional, default: 0) <NUMBER>
+    _duration - Time in seconds until the value is reached. Ignored for code. (optional, default: 0) <NUMBER>
 
 Returns:
     None
@@ -29,11 +29,12 @@ Author:
 ---------------------------------------------------------------------------- */
 SCRIPT(addModifier);
 
-params [["_target", "", [""]], ["_source", "", [""]], ["_value", 0, [0, {}]], ["_duration", 0, [0]]];
+params [["_target", "", [""]], ["_source", "", [""]], ["_value", nil, [0, {}]], ["_duration", 0, [0]]];
 TRACE_4("addModifier",_target,_source,_value,_duration);
 
-if (_target == "" || {_source == ""}) exitWith {
-    ERROR_1("addModifier - Target and source ID are required %1",_this);
+// No default for the value, 0 would block targets that are multiplied
+if (_target == "" || {_source == ""} || {isNil "_value"}) exitWith {
+    ERROR_1("addModifier - Target, source ID and value are required %1",_this);
 };
 
 _target = toLowerANSI _target;
@@ -41,11 +42,12 @@ _source = toLowerANSI _source;
 
 private _sources = GVAR(sources) getOrDefault [_target, createHashMap, true];
 
-if (_duration > 0) then {
-    if (_value isEqualType {}) exitWith {
-        WARNING_2("addModifier - Code can't have a duration [target: %1, source: %2]",_target,_source);
-    };
+if (_duration > 0 && {_value isEqualType {}}) then {
+    WARNING_2("addModifier - Duration is ignored for code [target: %1, source: %2]",_target,_source);
+    _duration = 0;
+};
 
+if (_duration > 0) then {
     (GVAR(targets) getOrDefault [_target, ["sum", 0]]) params ["_operation", "_default"];
 
     // Start where the source is now. New sources and code start at the value that has no effect
@@ -63,4 +65,4 @@ if (_duration > 0) then {
 };
 
 _sources set [_source, _value];
-GVAR(badSources) deleteAt [_target, _source];
+GVAR(loggedErrors) deleteAt [_target, _source];

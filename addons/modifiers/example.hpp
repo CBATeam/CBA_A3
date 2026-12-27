@@ -16,11 +16,12 @@ class CBA_Modifiers {
 class CBA_Modifiers {
     class my_stamina {
         class Sources {
-            // Function name or code that returns a number, the unit is passed as _this
+            // Function name or code that returns a number, the unit is passed as _this.
+            // The function has to exist before the target is used for the first time (CfgFunctions or preInit)
             class other_mod_load { code = "other_mod_fnc_getLoadFactor"; };
             class other_mod_heavy { code = "[1, 1.3] select (_this getVariable ['other_mod_heavy', false])"; };
             // Constant
-            class other_mod_constant { code = "1.2"; };
+            class other_mod_constant { code = 1.2; };
         };
     };
 };

@@ -31,5 +31,5 @@ _source = toLowerANSI _source;
 
 if (_target in GVAR(sources)) then {
     (GVAR(sources) get _target) deleteAt _source;
-    GVAR(badSources) deleteAt [_target, _source];
+    GVAR(loggedErrors) deleteAt [_target, _source];
 };

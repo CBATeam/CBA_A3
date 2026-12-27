@@ -33,6 +33,17 @@ TEST_OP(_result,isEqualTo,[ARR_4(0,1,1,5)],"default values");
 _result = _targets apply {[_x] call CBA_fnc_getModifier};
 TEST_OP(_result,isEqualTo,[ARR_4(5,6,3,2)],"operations");
 
+// Missing value is ignored, the existing source is kept
+["cba_test_product", "a"] call CBA_fnc_addModifier;
+["cba_test_product", "c", nil] call CBA_fnc_addModifier;
+_result = ["cba_test_product"] call CBA_fnc_getModifier;
+TEST_OP(_result,==,6,"missing value");
+
+// Duration is ignored for code
+["cba_test_product", "a", {4}, 10] call CBA_fnc_addModifier;
+_result = ["cba_test_product"] call CBA_fnc_getModifier;
+TEST_OP(_result,==,12,"code with duration");
+
 // Same ID replaces the source, names are not case sensitive
 ["CBA_Test_Sum", "A", 10] call CBA_fnc_addModifier;
 _result = ["cba_test_sum"] call CBA_fnc_getModifier;
@@ -60,7 +71,7 @@ TEST_OP(_result,==,10,"no unit");
 ["cba_test_sum", "string", {"1"}] call CBA_fnc_addModifier;
 _result = ["cba_test_sum"] call CBA_fnc_getModifier;
 TEST_OP(_result,==,10,"bad sources");
-_result = ["cba_test_sum", "nil"] in GVAR(badSources);
+_result = ["cba_test_sum", "nil"] in GVAR(loggedErrors);
 TEST_TRUE(_result,"bad source is remembered");
 
 // Source that removes itself
@@ -71,6 +82,8 @@ TEST_OP(_result,isEqualTo,[ARR_2(11,10)],"source removes itself");
 // Unknown target
 _result = ["cba_test_doesNotExist"] call CBA_fnc_getModifier;
 TEST_TRUE(isNil "_result","unknown target");
+_result = "cba_test_doesnotexist" in GVAR(loggedErrors);
+TEST_TRUE(_result,"unknown target is remembered");
 
 // Transition, new sources start without effect
 ["cba_test_product", "a"] call CBA_fnc_removeModifier;
@@ -102,11 +115,19 @@ TEST_OP(_result,==,4,"function name");
 _result = ["cba_test_max"] call CBA_fnc_getModifier;
 TEST_OP(_result,==,6,"code as text");
 
+// Config entries that remove each other, both have to be gone regardless of the order
+(GVAR(sources) get "cba_test_min") set ["first", "['cba_test_min', 'second'] call CBA_fnc_removeModifier; 1"];
+(GVAR(sources) get "cba_test_min") set ["second", "['cba_test_min', 'first'] call CBA_fnc_removeModifier; 1"];
+["cba_test_min"] call CBA_fnc_getModifier;
+_result = ["first", "second"] select {_x in (GVAR(sources) get "cba_test_min")};
+TEST_OP(_result,isEqualTo,[],"removed during evaluation");
+
 // Clean up
 {
     GVAR(targets) deleteAt _x;
     GVAR(sources) deleteAt _x;
 } forEach _targets;
+GVAR(loggedErrors) deleteAt "cba_test_doesnotexist";
 GVAR(testFunction) = nil;
 
 nil;
