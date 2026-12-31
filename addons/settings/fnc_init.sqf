@@ -28,7 +28,7 @@ Examples:
         // LIST --- extra arguments: [_values, _valueTitles, _defaultIndex]
         ["Test_Setting_2", "LIST",     ["-test list-",     "-tooltip-"], "My Category", [[1, 0], ["enabled","disabled"], 1]] call cba_settings_fnc_init;
 
-        // SLIDER --- extra arguments: [_min, _max, _default, _trailingDecimals, _isPercentage]
+        // SLIDER --- extra arguments: [_min, _max, _default, _trailingDecimals (negative for whole numbers), _isPercentage]
         ["Test_Setting_3", "SLIDER",   ["-test slider-",   "-tooltip-"], "My Category", [0, 10, 5, 0]] call cba_settings_fnc_init;
 
         // COLOR PICKER --- extra argument: _color
@@ -160,6 +160,9 @@ switch (toUpper _settingType) do {
     };
     case "SLIDER": {
         _valueInfo params [["_min", 0, [0]], ["_max", 1, [0]], ["_default", 0, [0]], ["_trailingDecimals", 2, [0]], ["_isPercentage", false, [false]]];
+        if (_trailingDecimals < 0 && {(round _default) != _default}) then {
+            WARNING_2("Setting %1's default value %2 is not a whole number (expected because _trailingDecimals is negative)",_setting,_default);
+        };
 
         _defaultValue = _default;
         _settingData append [_min, _max, _trailingDecimals, _isPercentage];
