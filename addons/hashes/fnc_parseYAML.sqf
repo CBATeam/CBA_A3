@@ -271,7 +271,6 @@ if (_yaml isNotEqualTo []) then
 private _pos = -1;
 
 private _retVal = ([_yaml, _pos, -1, [[]]] call _parse);
-_pos = _retVal select 0;
 private _value = _retVal select 1;
 private _error = _retVal select 2;
 

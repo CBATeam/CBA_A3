@@ -38,7 +38,7 @@ if (hasInterface) then {
 
     [QGVAR(stopSounds), {
         params ["_object"];
-        { deleteVehicle _x } forEach (attachedObjects _object select { typeOf _x isEqualTo "#soundonvehicle" });
+        deleteVehicle (attachedObjects _object select { typeOf _x isEqualTo "#soundonvehicle" });
     }] call CBA_fnc_addEventHandler;
 
     [QGVAR(say), {

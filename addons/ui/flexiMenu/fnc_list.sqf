@@ -73,10 +73,7 @@ _idc = _flexiMenu_baseIDC_listButton;
 
     private _caption = _menuOption select _flexiMenu_menuDef_ID_caption;
     private _action = _menuOption select _flexiMenu_menuDef_ID_action;
-    private _icon = _menuOption select _flexiMenu_menuDef_ID_icon;
     private _tooltip = _menuOption select _flexiMenu_menuDef_ID_tooltip;
-    private _subMenu = _menuOption select _flexiMenu_menuDef_ID_subMenuSource;
-    private _shortcut_DIK = _menuOption select _flexiMenu_menuDef_ID_shortcut;
     private _enabled = _menuOption select _flexiMenu_menuDef_ID_enabled;
     private _visible = _menuOption select _flexiMenu_menuDef_ID_visible;
 

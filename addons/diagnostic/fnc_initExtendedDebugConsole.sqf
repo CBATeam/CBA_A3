@@ -208,7 +208,6 @@ FUNC(logStatement) = {
 
     private _statement = ctrlText _expression;
 
-    private _statementIndex = profileNamespace getVariable [QGVAR(statementIndex), 0];
     private _prevStatements = profileNamespace getVariable [QGVAR(statements), []];
 
     if ((_prevStatements param [0, ""]) isNotEqualTo _statement) then {

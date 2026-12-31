@@ -84,7 +84,7 @@ sleep 1;
 LOG("5.New Unit joined in original group");
 sleep 1;
 
-{ deleteVehicle _x } forEach [_oldUnit, _dummyUnit]; // Might have to remote execute this to be successfull in MP
+deleteVehicle [_oldUnit, _dummyUnit]; // Might have to remote execute this to be successfull in MP
 
 LOG("6.Deleted and moved away dummy units etc");
 sleep 1;

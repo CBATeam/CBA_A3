@@ -4,8 +4,7 @@
 // _this = ["player", [DIK_LSHIFT], -3, ["mission\weapon_menuDef.sqf", ["main"]]]
 
 // validate params
-private _msg = "";
-_msg = format ["Error: invalid params. %1 (%2)", _this, __FILE__ ];
+private _msg = format ["Error: invalid params. %1 (%2)", _this, __FILE__ ];
 
 if (isNil "_msg") then  {_msg = "FLEXIMENU: Unknown Error in fnc_remove.sqf"};
 if (isNil QGVAR(typeMenuSources)) exitWith {diag_log _msg};
