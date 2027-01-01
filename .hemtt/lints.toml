@@ -32,3 +32,7 @@ enabled = true
 
 [sqf.direct_private]
 enabled = "pedantic"
+
+# XEH function names are generated via format
+[sqf.function_undefined]
+options.ignore = ["cba_xeh_fnc_*"]
