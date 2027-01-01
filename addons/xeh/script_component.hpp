@@ -34,7 +34,7 @@
 
 #define XEH_FORMAT_CONFIG_NAME(name) format ["Extended_%1_EventHandlers", name]
 
-#define ISKINDOF(object,classname,allowInherit,excluded) ((allowInherit || {typeOf object == classname}) && {{object isKindOf _x} count (excluded) == 0})
+#define ISKINDOF(object,classname,allowInherit,excluded) ((allowInherit || {typeOf object == classname}) && {(excluded) findIf {object isKindOf _x} == -1})
 
 #include "script_xeh.hpp"
 

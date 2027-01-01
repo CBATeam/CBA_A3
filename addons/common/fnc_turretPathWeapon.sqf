@@ -29,4 +29,4 @@ params [["_vehicle", objNull, [objNull]], ["_weapon", "", [""]]];
 private _turrets = allTurrets _vehicle;
 _turrets pushBack [-1];
 
-(_turrets select {{_x == _weapon} count (_vehicle weaponsTurret _x) > 0}) param [0, []]
+(_turrets select {(_vehicle weaponsTurret _x) findIf {_x == _weapon} != -1}) param [0, []]

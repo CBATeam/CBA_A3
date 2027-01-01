@@ -96,10 +96,10 @@ if (!GVAR(optionSelected) || !GVAR(holdKeyDown)) then {
                 _typesList = _x select _flexiMenu_typeMenuSources_ID_type;
                 if (typeName _typesList == "String") then {_typesList = [_typesList]}; // single string type
 
-                if (({_potentialTarget isKindOf _x} count _typesList > 0) || {({_vehicleTarget isKindOf _x} count _typesList > 0)} || {("player" in _typesList)}) then {
+                if ((_typesList findIf {_potentialTarget isKindOf _x} != -1) || {(_typesList findIf {_vehicleTarget isKindOf _x} != -1)} || {("player" in _typesList)}) then {
                     if (_potentialMenuSources isEqualTo []) then {
                         _isTypeTarget = true;
-                        _target = [_potentialTarget, _vehicleTarget] select ((_vehicleTarget != player) && {({_vehicleTarget isKindOf _x} count _typesList > 0)});
+                        _target = [_potentialTarget, _vehicleTarget] select ((_vehicleTarget != player) && {(_typesList findIf {_vehicleTarget isKindOf _x} != -1)});
                         if ("player" in _typesList) then {
                             _target = player;
                         };

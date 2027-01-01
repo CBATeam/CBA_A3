@@ -34,7 +34,7 @@ switch (typeName _entity) do {
             unassignVehicle _entity;
             _entity setPosASL [0,0,0];
         } else {
-            if ({_x != _entity} count (crew _entity) > 0) then {
+            if ((crew _entity) findIf {_x != _entity} != -1) then {
                 (crew _entity) call CBA_fnc_deleteEntity;
             };
         };
