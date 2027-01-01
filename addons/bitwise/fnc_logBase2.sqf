@@ -6,6 +6,7 @@ Description:
 
     * This function converts all inputs into positive numbers. 
     * This function returns a non-negative number (with the exception of negative infinity for an input of 0).
+    * The result is not exact. Do not floor it to count bits, e.g. 8192 results in slightly less than 13.
 
 Parameters:
     _num   -   a number <NUMBER>

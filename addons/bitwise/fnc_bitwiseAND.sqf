@@ -28,7 +28,6 @@ Author:
     Daisy
 ---------------------------------------------------------------------------- */
 #define BITGRAB(num,pow) ((floor (num / pow)) mod 2)
-#define BASE2LOG(num) ((ln num)*1.44269502162933349609)
 
 private _input = _this;
 _input resize 2;
@@ -36,15 +35,15 @@ _input = _input apply {floor abs _x};
 _input sort true;
 _input params [["_min",0,[0]],["_max",1,[1]]];
 
-private _end = floor BASE2LOG(_min); //1/ln(2) = 1.44269502162933349609
-if (_end >= 24) exitWith {-1}; // precision drop after 2^24 (16777216)
+if (_min >= 16777216) exitWith {-1}; // precision drop after 2^24
 
-private _power = 0;
+// bits above the highest set bit of _min can not be common. Exact below 2^24, unlike a ln based bit count
+private _power = 1;
 private _return = 0;
 
-for "_i" from 0 to _end do {
-    _power = 2^_i;
+while {_power <= _min} do {
     _return = _return + (_power * (BITGRAB(_max,_power) * BITGRAB(_min,_power)));
+    _power = _power * 2;
 };
 
 _return
