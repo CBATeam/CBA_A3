@@ -18,27 +18,27 @@ Returns:
 
 Examples:
     (begin example)
-        12 call CBA_fnc_bitwiseNOT; // returns 1
-        // 12's set bits = 110 (8,4)
-        // flip all bits = 001 (1)
-        // sum of bits = 1
+        12 call CBA_fnc_bitwiseNOT; // returns 3
+        // 12's set bits = 1100 (8,4)
+        // flip all bits = 0011 (2,1)
+        // sum of bits = 3
 
-        [12,6] call CBA_fnc_bitwiseNOT; // returns 57
-        // 12's set bits = 000110 (8,4)
-        // flip all bits = 111001 (32,16,8,1)
-        // sum of bits = 57
+        [12,6] call CBA_fnc_bitwiseNOT; // returns 51
+        // 12's set bits = 001100 (8,4)
+        // flip all bits = 110011 (32,16,2,1)
+        // sum of bits = 51
     (end)
 
 Author:
     Daisy
 ---------------------------------------------------------------------------- */
-#define BASE2LOG(num) ((ln num)*1.44269502162933349609)
-
 params [["_num",1,[0]],"_numBits"];
 
 _num = floor abs _num;
 
-private _bitCount = floor BASE2LOG(_num) + 1;
+// minimal number of bits to represent _num (exact, unlike a float logarithm), stops at 25 for oversized inputs
+private _bitCount = 1;
+while {_bitCount <= 24 && {2^_bitCount <= _num}} do {_bitCount = _bitCount + 1};
 if (!isNil "_numBits" && {_numBits isEqualType 0 && {_numBits > _bitCount}}) then {_bitCount = floor abs _numBits};
 if (_bitCount > 24) exitWith {-1};
 
