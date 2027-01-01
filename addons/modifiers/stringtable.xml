@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="CBA_A3">
+    <Package name="Modifiers">
+        <Key ID="STR_CBA_Modifiers_Component">
+            <English>Community Base Addons - Modifiers Component</English>
+            <German>Community Base Addons - Modifikatoren-Komponente</German>
+        </Key>
+    </Package>
+</Project>
