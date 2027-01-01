@@ -39,6 +39,7 @@ if (_reset) then {
     if (FULLSCREEN_CAMERA_ACTIVE) exitWith {
         if (isNil QGVAR(restartPending)) then {
             GVAR(restartPending) = true;
+            #pragma hemtt suppress sqf.extra_not
             [{!FULLSCREEN_CAMERA_ACTIVE}, {
                 GVAR(restartPending) = nil;
                 _this call FUNC(restartCamera);
