@@ -43,7 +43,7 @@ TRACE_2("",_key,_flexiMenu_typeMenuSources_ID_DIKCodes);
 
 // Check for duplicate record and then warn and ignore.
 if (count (_this select _flexiMenu_typeMenuSources_ID_DIKCodes) != 0) then {
-    if (({str _x == str _this} count (_this select _flexiMenu_typeMenuSources_ID_DIKCodes)) > 0) exitWith {
+    if ((_this select _flexiMenu_typeMenuSources_ID_DIKCodes) findIf {str _x == str _this} != -1) exitWith {
         diag_log format ["Warning: duplicate record, ignoring. %1 (%2)", _this, __FILE__];
     };
 };

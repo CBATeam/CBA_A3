@@ -31,7 +31,7 @@ private _notSupportingClasses = [];
     if (_classFilter == "" || {configName _x isKindOf _classFilter}) then {
         if (!isText (_x >> "EventHandlers" >> QUOTE(XEH_CLASS) >> "init")) then {
             // don't list duplicates
-            if (!_includeDuplicates && {{configName _x == "EventHandlers"} count configProperties [_x, "isClass _x", false] == 0}) exitWith {};
+            if (!_includeDuplicates && {configProperties [_x, "isClass _x", false] findIf {configName _x == "EventHandlers"} == -1}) exitWith {};
 
             // ignore classes where XEH is disabled
             if (!_includeDisabled && {getNumber (_x >> "SLX_XEH_DISABLED") == 1}) exitWith {};
