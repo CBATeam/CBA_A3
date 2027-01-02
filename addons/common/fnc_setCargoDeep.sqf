@@ -44,11 +44,6 @@ clearBackpackCargoGlobal _object;
 } forEach _magazines;
 
 {
-    // Global effect, despite not being in the name
-    _object addMagazineAmmoCargo _x;
-} forEach _magazines;
-
-{
     _object addItemCargoGlobal _x;
 } forEach _items;
 
